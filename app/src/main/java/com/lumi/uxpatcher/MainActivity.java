@@ -91,7 +91,8 @@ public class MainActivity extends Activity {
         LinearLayout content = new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);
         final boolean wide = getResources().getConfiguration().screenWidthDp >= WIDE_DP;
-        content.setPadding(dp(wide ? 28 : 20), dp(16), dp(wide ? 28 : 20), dp(8));
+        // extra bottom room so the last card clears the edge (and the snackbar) when scrolled to the end
+        content.setPadding(dp(wide ? 28 : 20), dp(16), dp(wide ? 28 : 20), dp(32));
         scroll.addView(content, new ScrollView.LayoutParams(
                 ScrollView.LayoutParams.MATCH_PARENT, ScrollView.LayoutParams.WRAP_CONTENT));
         // ── Header: title + Easter-egg debug toggle ───────────────────────────────────────
@@ -195,6 +196,12 @@ public class MainActivity extends Activity {
         killLp.setMargins(dp(20), dp(8), dp(20), dp(16));
         root.addView(killBtn, killLp);
 
+        // keep the Kill button and scroll area above any bottom system bar
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            v.setPadding(0, 0, 0, insets.getSystemWindowInsetBottom());
+            return insets;
+        });
+
         snackHost = new FrameLayout(this);
         snackHost.addView(root, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
@@ -257,12 +264,9 @@ public class MainActivity extends Activity {
             boolean enabled = runAsRoot(
                     "grep -qiE '^oculus_systemshell:emulated_gamepad_shell_enabled,(.*,)?[[:space:]]*true[[:space:]]*$'" +
                     " /data/data/com.oculus.vrshell/files/deviceconfig_cache_v2.txt", true);
-            runOnUiThread(() -> {
-                card.setVisibility(enabled ? View.VISIBLE : View.GONE);
-                getWindow().setLayout(
-                    dp(1000),
-                    dp(enabled ? 800 : 680));
-            });
+            // The window keeps the panel's size: resizing it here made it taller than the
+            // panel, so the bottom of the scroll area (the gamepad card) could never be reached.
+            runOnUiThread(() -> card.setVisibility(enabled ? View.VISIBLE : View.GONE));
         }, "UXPatcher-gamepad-check").start();
     }
 

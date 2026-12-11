@@ -23,19 +23,19 @@ Then select this \
 <img width="375" height="74" alt="image" src="https://github.com/user-attachments/assets/e895b82b-1292-40c4-a91d-7e34716a899d" />
 
 ## App UI
-* **Background color**: pure black by default. Pick a colour and press **Set Color**, or **Reset** to go back to Black.
-* **Accent color** and **Text color**: **Default** to White.
+The menu on the left has one page per area. Changes save right away.
+* **Theme**: *Background theming* switch, then pick **Background**, **Accent** or **Text** from the list and edit it in the color editor beside it. Background is pure black by default (**Reset to black**). Accent and Text use Meta's own colors until set (**Use Meta default** goes back).
 * **Dock**:
   * *Raise pin limit to 10*
   * *Hide profile icon*
   * *Hide passthrough button*
-  * *Hide battery icon*: hides the icon and keeps the battery percentage.
-* **Dock button order**:
-  * *Library button on the left*
-  * *Apps section on the left*
-  * Drag **Profile**, **Quick settings**, **Notifications** and **Passthrough** to choose their order.
+  * *Hide notification badge*
+  * *Show battery percentage* and *Hide battery icon*: hiding the icon keeps the battery percentage.
+  * **Button order**: *Library button on the left*, *Apps section on the left*, and drag **Profile**, **Quick settings**, **Notifications** and **Passthrough** to choose their order.
 * **Library**: *Force Unknown Sources tab visible*.
-* **Kill Processes**: restarts the target apps. Press it to apply selections.
+* **Gamepad**: only shown when gamepad mode is on in the system. *Enable gamepad unlock* and the list of allowed apps. Steam Link and Xbox are always allowed.
+* **Advanced**: debug options (tap the title 7 times to show them).
+* **Apply (restart apps)**: restarts the target apps so they load your changes. The bar beside it counts changes not applied yet.
 
 ## Supported versions
 The module is setup to find the parts it needs to patch via their *shape* instead of using the obfuscated class names. This will make it so it should just continue to work on newer firmware, as long as the code its patching is still there.

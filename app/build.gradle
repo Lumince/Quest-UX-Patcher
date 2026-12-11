@@ -10,8 +10,8 @@ android {
         applicationId "com.lumi.uxpatcher"
         minSdk 27
         targetSdk 34
-        versionCode 18
-        versionName "1.1.2"
+        versionCode 19
+        versionName "1.1.3"
     }
 
     buildTypes {
